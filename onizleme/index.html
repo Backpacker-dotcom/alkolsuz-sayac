@@ -260,8 +260,8 @@ h2{letter-spacing:-.01em}
 @keyframes blink{0%,100%{filter:brightness(1.25);transform:scale(1.08)}50%{filter:brightness(.35);transform:scale(.9)}}
 @keyframes halo{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.5),0 0 12px 1px rgba(43,245,166,.4)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.5),0 0 24px 7px rgba(43,245,166,.75)}}
 /* 3D düğmeler */
-:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kgl .x,.kglink,.lv button,.ch,.seg button.cur){--b1:#4d3160;--b2:#352143;--edge:#180b20;--fg:var(--ink);--glow:rgba(0,0,0,.6);--d:5px;position:relative;border:0;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--b1),var(--b2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2),0 var(--d) 0 var(--edge),0 calc(var(--d) + 8px) 18px -8px var(--glow);transform:translateY(0);transition:transform .07s ease,box-shadow .07s ease,filter .15s;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kgl .x,.kglink,.lv button,.ch):active:not(:disabled){transform:translateY(calc(var(--d) - 1px));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 3px 8px rgba(0,0,0,.4),0 1px 0 var(--edge),0 3px 8px -4px var(--glow)}
+:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch),.kgl .x,.seg button.cur{--b1:#4d3160;--b2:#352143;--edge:#180b20;--fg:var(--ink);--glow:rgba(0,0,0,.6);--d:5px;position:relative;border:0;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--b1),var(--b2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2),0 var(--d) 0 var(--edge),0 calc(var(--d) + 8px) 18px -8px var(--glow);transform:translateY(0);transition:transform .07s ease,box-shadow .07s ease,filter .15s;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch):active:not(:disabled),.kgl .x:active{transform:translateY(calc(var(--d) - 1px));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 3px 8px rgba(0,0,0,.4),0 1px 0 var(--edge),0 3px 8px -4px var(--glow)}
 .btn{margin-bottom:var(--d)}
 .btn.primary{--b1:#ff6f8a;--b2:#ff2d55;--edge:#9c1030;--fg:#fff;--glow:rgba(255,45,85,.6)}
 .btn.vio{--b1:#b08aff;--b2:#7343f2;--edge:#3b1c9e;--fg:#fff;--glow:rgba(125,70,255,.6)}
@@ -335,6 +335,22 @@ h2{letter-spacing:-.01em}
 .spark{position:absolute;font-size:16px;pointer-events:none;animation:tw 2.8s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
 .pd.t:not(.x) .led{background:radial-gradient(circle at 35% 30%,#f0fff8 0,#2bf5a6 42%,#08a36a 100%);box-shadow:0 0 5px #2bf5a6,0 0 12px #2bf5a6,0 0 24px rgba(43,245,166,.75)}
+
+/* düzen: su ve not öne */
+.ringwrap{width:min(56vw,220px);margin:2px auto 2px}
+.ringc .num{font-size:clamp(52px,15vw,70px)}
+.ringc .lbl{font-size:13px}.ringc .next{font-size:12px;margin-top:4px}
+.hms{margin-top:8px}.hms div{padding:6px 4px}.hms b{font-size:21px}
+.since{margin:8px 0 4px}
+.pd{height:94px;padding:10px 0 11px}
+.qcard{border:1px solid rgba(91,182,255,.35)!important;box-shadow:0 0 0 1px rgba(59,168,255,.12),0 18px 44px -20px rgba(59,168,255,.55),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.qcard .trow span{font-size:17px}
+.wq{gap:8px}.wq button{min-height:52px;font-size:15px}
+.kgl .x{min-width:44px;height:40px}
+.ma button{min-height:42px}
+.toast.hasu{padding-right:118px}
+.tundo{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;border-radius:14px;padding:0 16px;min-height:44px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),linear-gradient(180deg,#5fb6ff,#1f78ec);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0c3f8f;cursor:pointer}
+.tundo:active{transform:translateY(calc(-50% + 3px));box-shadow:0 1px 0 #0c3f8f}
 </style></head><body>
 <div class="app">
 <div class="top"><h1>Alkolsüz günlerim</h1><span class="date" id="todayTxt"></span></div>
@@ -360,16 +376,16 @@ h2{letter-spacing:-.01em}
   <div class="wkh"><b>Bu hafta</b><span id="wkSum"></span></div>
   <div class="wk" id="wk"></div>
  </div>
- <div class="card quote"><div class="k">Bugünün mesajı</div><p id="quote"></p></div>
- <div class="card"><div class="body-now"><div class="ic" aria-hidden="true">💚</div><div id="nowFact"></div></div></div>
- <div class="card"><h2>Bugün nasılsın?</h2>
-  <p class="small mut" style="margin:0">Bugün içme isteğin ne kadardı? 1 hiç yok, 5 çok güçlü.</p>
+ <div class="card qcard" id="waterCard"><div class="trk" id="hmTrk" data-mode="w"></div></div>
+ <div class="card" id="noteCard"><h2>📝 Bugün nasılsın?</h2>
+  <p class="small mut" style="margin:0">İçme isteğin: 1 hiç yok, 5 çok güçlü.</p>
   <div class="lv" id="hmLv"></div>
   <textarea class="note" id="hmTxt" maxlength="500" placeholder="Kısa bir not: bugün nasıl hissettin?"></textarea>
   <button class="btn vio" id="hmSave">Notu kaydet</button>
  </div>
- <div class="card"><h2>Bugünkü takip</h2>
-  <div class="trk" id="hmTrk"></div>
+ <div class="card quote"><div class="k">Bugünün mesajı</div><p id="quote"></p></div>
+ <div class="card"><div class="body-now"><div class="ic" aria-hidden="true">💚</div><div id="nowFact"></div></div></div>
+ <div class="card"><div class="trk" id="hmSl" data-mode="s"></div>
   <button class="kglink" id="hmKg"><span aria-hidden="true">⚖️</span><span id="hmKgTxt"></span><i aria-hidden="true">›</i></button>
  </div>
  <div class="card"><h2>Bugüne kadar</h2>
@@ -467,7 +483,7 @@ h2{letter-spacing:-.01em}
  <textarea class="note" id="shTxt" maxlength="500" placeholder="Bu gün nasıl hissettin?"></textarea>
  <div class="row" style="margin-bottom:4px"><button class="btn vio" id="shSave">Notu kaydet</button><button class="btn ghost" id="shClose">Kapat</button></div>
 </div>
-<div class="toast" id="toast" role="status"><b id="toastT"></b><span id="toastB"></span></div>
+<div class="toast" id="toast" role="status"><b id="toastT"></b><span id="toastB"></span><button type="button" class="tundo" id="toastU" hidden>Geri al</button></div>
 <script>
 {
 const K='alkolsuz-onizleme-v2',OLD='alkolsuz-onizleme-yok';
@@ -541,23 +557,23 @@ const cMemo=a=>Array.isArray(a)?a.filter(isObj).map(m=>({id:String(m.id||'').rep
 const cS=o=>{const r={};if(isObj(o))for(const[k,v]of Object.entries(o)){if(!DK.test(k)||!isObj(v))continue;let h=Math.round((parseFloat(v.h)||0)*2)/2;h=Math.max(0,Math.min(16,h));const q=Math.max(0,Math.min(5,parseInt(v.q)||0));if(h||q)r[k]={h,q}}return r};
 const cK=o=>{const r={};if(isObj(o))for(const[k,v]of Object.entries(o)){const n=Math.round(parseFloat(v)*10)/10;if(DK.test(k)&&n>=20&&n<=350)r[k]=n}return r};
 function drawTrack(el,k){
- el.dataset.k=k;const w=st.ml[k]||0,s=st.sleep[k]||{},h=s.h||0,q=s.q||0,op=!!el.dataset.open;
- el.innerHTML=`<div class="trow"><span>💧 Su <small>dokun, eklensin</small></span></div>
+ el.dataset.k=k;const md=el.dataset.mode||'';const w=st.ml[k]||0,s=st.sleep[k]||{},h=s.h||0,q=s.q||0,op=!!el.dataset.open;
+ el.innerHTML=(md==='s'?'':`<div class="trow"><span>💧 Su <small>dokun, eklensin</small></span></div>
  <div class="wtot">${fmtMl(w)}</div>
  <div class="wq">${QML.map(v=>`<button type="button" data-ml="${v}" aria-label="${fmtMl(v)} su ekle">${fmtMl(v)}</button>`).join('')}<button type="button" data-wo="1" class="${op?'cur':''}" aria-expanded="${op}">Başka…</button></div>
  ${op?`<div class="wx"><label>Başka miktar (ml)</label><div class="wrow"><input class="inp" type="number" inputmode="numeric" min="1" max="10000" data-in="add" placeholder="ör. 400" aria-label="Başka miktar, mililitre"><button type="button" data-wsub="1">Çıkar</button><button type="button" class="go" data-wadd="1">Ekle</button></div>
  <label>Günün toplamını düzelt (ml)</label><div class="wrow"><input class="inp" type="number" inputmode="numeric" min="0" max="10000" data-in="tot" placeholder="${w}" aria-label="Günün toplamı, mililitre"><button type="button" class="go" data-wset="1">Kaydet</button></div></div>`:''}
- <div class="sep"></div>
+`)+(md?'':'<div class="sep"></div>')+(md==='w'?'':`
  <div class="trow"><span>🌙 Uyku <small>önceki gece</small></span><span class="v">${q?SQ[q-1][2]:''}</span></div>
  <div class="step"><button type="button" data-h="-1" aria-label="Yarım saat az">−</button><b>${h?nf(h)+' sa':'–'}</b><button type="button" data-h="1" aria-label="Yarım saat fazla">+</button><span class="small mut">kaç saat uyudun</span></div>
  <p class="small mut" style="margin:6px 0 0">Nasıl uyudun?</p>
- <div class="lv sq">${SQ.map(x=>`<button type="button" data-q="${x[0]}" class="${x[0]===q?'cur':''}" aria-pressed="${x[0]===q}" aria-label="Uyku: ${x[2]}"><span class="e">${x[1]}</span>${x[2]}</button>`).join('')}</div>`;
+ <div class="lv sq">${SQ.map(x=>`<button type="button" data-q="${x[0]}" class="${x[0]===q?'cur':''}" aria-pressed="${x[0]===q}" aria-label="Uyku: ${x[2]}"><span class="e">${x[1]}</span>${x[2]}</button>`).join('')}</div>`);
 }
 function bindTrack(el){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.dataset.k)return;const k=el.dataset.k;
  const dn=k===key(today())?'Bugün':shortD(parse(k));
  const addMl=v=>{const n=Math.max(0,Math.min(10000,(st.ml[k]||0)+v));if(n)st.ml[k]=n;else delete st.ml[k]};
  const num=sel=>{const i=el.querySelector(sel);return i?String(i.value).trim():''};
- if(b.dataset.ml){const v=+b.dataset.ml;addMl(v);toast(fmtMl(v)+' su eklendi',dn+' toplam '+fmtMl(st.ml[k]||0)+'.')}
+ if(b.dataset.ml){const v=+b.dataset.ml,pv=st.ml[k];addMl(v);toast(fmtMl(v)+' su eklendi',dn+' toplam '+fmtMl(st.ml[k]||0)+'.',()=>{if(pv)st.ml[k]=pv;else delete st.ml[k];save();refreshTrack();toast('Geri alındı',dn+' toplam '+fmtMl(st.ml[k]||0)+'.')})}
  else if(b.dataset.wo){el.dataset.open=el.dataset.open?'':'1';drawTrack(el,k);const i=el.querySelector('[data-in=add]');if(i)try{i.focus()}catch(e){}return}
  else if(b.dataset.wadd||b.dataset.wsub){const v=Math.round(parseFloat(num('[data-in=add]').replace(',','.')));if(!(v>0)){toast('Miktarı yaz','Örneğin 400 ml.');return}addMl(b.dataset.wsub?-v:v);toast(fmtMl(v)+(b.dataset.wsub?' çıkarıldı':' su eklendi'),dn+' toplam '+fmtMl(st.ml[k]||0)+'.')}
  else if(b.dataset.wset){const r=num('[data-in=tot]'),v=Math.round(parseFloat(r.replace(',','.')));if(r===''||isNaN(v)||v<0){toast('Toplamı yaz','Örneğin 1500 ml.');return}if(v)st.ml[k]=Math.min(10000,v);else delete st.ml[k];toast('Toplam düzeltildi',dn+' toplam '+fmtMl(st.ml[k]||0)+'.')}
@@ -567,7 +583,7 @@ function bindTrack(el){el.addEventListener('click',e=>{const b=e.target.closest(
   if(s.h||s.q)st.sleep[k]=s;else delete st.sleep[k]}
  else return;
  save();refreshTrack()})}
-function refreshTrack(){drawTrack($('hmTrk'),key(today()));if(sel)drawTrack($('shTrk'),sel);drawTrackPage()}
+function refreshTrack(){drawTrack($('hmTrk'),key(today()));drawTrack($('hmSl'),key(today()));if(sel)drawTrack($('shTrk'),sel);drawTrackPage()}
 const shortM=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
 function kgChart(){
  const ks=Object.keys(st.weight).sort();const el=$('kgChart');
@@ -596,9 +612,9 @@ function drawTrackPage(){
  $('kgList').innerHTML=[...ks].reverse().map(k=>`<li><span>${esc(longD(parse(k)))}</span><span style="display:flex;align-items:center;gap:10px"><b>${nf(st.weight[k])} kg</b><button class="x" data-del="${k}" aria-label="Kaydı sil">✕</button></span></li>`).join('');
  const t=today(),days=[];for(let i=13;i>=0;i--)days.push(addD(t,-i));
  let wt=0,wn=0;$('wBars').innerHTML=days.map(d=>{const k=key(d),w=st.ml[k]||0;if(w){wt+=w;wn++}return `<div>${w?`<em>${nf(Math.round(w/100)/10)}</em>`:''}<i class="${w?'f':''}" style="height:${(Math.min(1,w/3000)*80+3).toFixed(0)}px"></i>${d.getDate()}</div>`}).join('');
- $('wAvg').textContent=wn?`Su girdiğin ${wn} günde ortalama ${fmtMl(Math.round(wt/wn))}.`:'Sayaç sayfasındaki Bugünkü takip kartından su ekleyebilirsin.';
+ $('wAvg').textContent=wn?`Su girdiğin ${wn} günde ortalama ${fmtMl(Math.round(wt/wn))}.`:'Sayaç sayfasındaki Su kartından su ekleyebilirsin.';
  let ht=0,hn=0,qt=0,qn=0;$('sBars').innerHTML=days.map(d=>{const s=st.sleep[key(d)]||{},h=s.h||0,q=s.q||0;if(h){ht+=h;hn++}if(q){qt+=q;qn++}const hh=h?Math.min(1,h/12)*80+3:(q?10:3);return `<div>${h?`<em>${nf(h)}</em>`:''}<i class="${h||q?'q'+q:''}" style="height:${hh.toFixed(0)}px"></i>${d.getDate()}</div>`}).join('');
- $('sAvg').textContent=hn||qn?[hn?`Ortalama ${nf(ht/hn)} saat uyku`:'',qn?`kalite ${SQ[Math.round(qt/qn)-1][2].toLocaleLowerCase('tr-TR')}`:''].filter(Boolean).join(', ')+'.':'Her sabah Bugünkü takip kartından uykunu işaretleyebilirsin.';
+ $('sAvg').textContent=hn||qn?[hn?`Ortalama ${nf(ht/hn)} saat uyku`:'',qn?`kalite ${SQ[Math.round(qt/qn)-1][2].toLocaleLowerCase('tr-TR')}`:''].filter(Boolean).join(', ')+'.':'Her sabah Sayaç sayfasındaki Uyku kartından uykunu işaretleyebilirsin.';
  const lk=ks[ks.length-1];
  $('hmKgTxt').textContent=lk?`Son kilo: ${nf(st.weight[lk])} kg · ${shortM(parse(lk))}`:'Haftalık kilonu Takip sekmesinden girebilirsin';
  drawReport();
@@ -733,7 +749,7 @@ function drawBadges(z){
   try{localStorage.setItem('alkolsuz-onizleme-rozet',won.length)}catch(e){}}
 }
 const fmtDur=h=>h<24?Math.ceil(h)+' saat':h<168?Math.round(h/24)+' gün':h<720?Math.round(h/168)+' hafta':h<8760?Math.round(h/720)+' ay':Math.round(h/8760)+' yıl';
-function toast(t,b){$('toastT').textContent=t;$('toastB').textContent=b||'';$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),3800)}
+function toast(t,b,u){$('toastT').textContent=t;$('toastB').textContent=b||'';toast.u=u||null;$('toastU').hidden=!u;$('toast').classList.toggle('hasu',!!u);$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),3800)}
 function drawCal(){
  const y=view.getFullYear(),m=view.getMonth();
  $('mon').textContent=view.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
@@ -769,7 +785,7 @@ function drawSlow(){
  $('setup').hidden=!!st.start;
  const z=streaks();$('cur').textContent=z.cur;$('best').textContent=z.best;$('m30').textContent=z.m30;$('tot').textContent=z.tot;drawBadges(z);
  $('startInfo').textContent=st.start?'Kayıtlar '+shortD(parse(st.start))+' tarihinden başlıyor.':'Henüz başlangıç seçilmedi.';
- drawCal();drawHist();drawNotes();fillHome();drawHealth();drawTrack($('hmTrk'),key(today()));drawTrackPage();drawMemos();drawWeek();
+ drawCal();drawHist();drawNotes();fillHome();drawHealth();drawTrack($('hmTrk'),key(today()));drawTrack($('hmSl'),key(today()));drawTrackPage();drawMemos();drawWeek();
 }
 const C=326.7;
 function tick(){
@@ -797,7 +813,7 @@ function setDay(drink){if(!sel)return;const k=sel;if(!st.start||k<st.start)st.st
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;openSheet(b.dataset.k)});
 $('chYes').addEventListener('click',()=>setDay(true));$('chNo').addEventListener('click',()=>setDay(false));
 $('shClose').addEventListener('click',closeSheet);
-bindLv($('shLv'));bindLv($('hmLv'));bindTrack($('hmTrk'));bindTrack($('shTrk'));
+bindLv($('shLv'));bindLv($('hmLv'));$('toastU').addEventListener('click',()=>{const f=toast.u;toast.u=null;if(f)f();else $('toast').classList.remove('on')});bindTrack($('hmTrk'));bindTrack($('hmSl'));bindTrack($('shTrk'));
 $('hmKg').addEventListener('click',()=>document.querySelector('.tab[data-p=trk]').click());
 $('kgD').max=key(today());$('kgD').value=key(today());
 $('kgSave').addEventListener('click',()=>{const k=$('kgD').value,v=Math.round(parseFloat(String($('kgV').value).replace(',','.'))*10)/10;
