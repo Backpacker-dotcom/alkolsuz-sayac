@@ -209,6 +209,7 @@ input[type=time].inp{-webkit-appearance:none;appearance:none}
 .supl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.supl .nm{flex:1 1 140px;min-width:0}.supl .nm b{display:block}.supl .nm small{color:var(--mut);font-size:12px}
 .supl input[type=time]{width:110px}.supl .d7{flex-basis:100%;font-size:12px;color:var(--mut);margin:-2px 0 0}
 .supl .ma{display:flex;gap:6px;flex-basis:100%}
+.ma button.tg{--b1:#46304f;--b2:#311f39;--edge:#150a19;--fg:var(--mut)}.ma button.tg.on{--b1:#1d6b55;--b2:#12493a;--edge:#062019;--fg:#d9fff0}
 .memo .bell{color:var(--vio);font-size:12px;font-weight:800;margin-left:6px}
 /* report */
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:light-dark(#f4edf8,#2b1f35);border-radius:16px;padding:4px;margin-bottom:10px}
@@ -409,7 +410,7 @@ h2{letter-spacing:-.01em}
  <div class="card" id="supCard"><div class="bh"><h2>💊 Takviyelerim</h2><span class="supc" id="supCount"></span></div>
   <p class="small mut" style="margin:0 0 8px">Aldığında dokun, yeşil yansın. Yanlışlıkla dokunduysan tekrar dokun.</p>
   <div class="sups" id="supList"></div>
-  <button class="kglink" id="supSet"><span aria-hidden="true">⏰</span><span>Saat ve hatırlatma ayarla</span><i aria-hidden="true">›</i></button>
+  <button class="kglink" id="supSet"><span aria-hidden="true">⏰</span><span>Saat, bildirim, ekle ya da sil</span><i aria-hidden="true">›</i></button>
  </div>
  <div class="card" id="noteCard"><h2>📝 Bugün nasılsın?</h2>
   <p class="small mut" style="margin:0">İçme isteğin: 1 hiç yok, 5 çok güçlü.</p>
@@ -459,9 +460,10 @@ h2{letter-spacing:-.01em}
 
 <section class="page" id="p-trk">
  <div class="card" id="supEdCard"><h2>💊 Takviyeler</h2>
-  <p class="small mut" style="margin:0 0 6px">Her takviyeye saat koyabilirsin. “Her gün hatırlat” iPhone Takvimi’ne her gün tekrarlayan bir hatırlatma ekler, uygulama kapalıyken de bildirim gelir.</p>
+  <p class="small mut" style="margin:0 0 6px">Önce saati seç, sonra bildirimi aç. Açınca paylaşım ekranı gelir, orada Takvim’i seç: iPhone Takvimi her gün o saatte bildirim gönderir, uygulama kapalıyken de.</p>
   <ul class="kgl supl" id="supEd"></ul>
-  <div class="kgf"><div><label for="supN">Yeni takviye</label><input class="inp" type="text" id="supN" maxlength="40" placeholder="Örn. D vitamini" autocomplete="off"></div><div><label for="supA">Not (isteğe bağlı)</label><input class="inp" type="text" id="supA" maxlength="60" placeholder="Örn. akşam yemekten sonra" autocomplete="off"></div></div>
+  <h2 style="margin-top:14px">➕ Yeni takviye ekle</h2>
+  <div class="kgf"><div><label for="supN">Adı</label><input class="inp" type="text" id="supN" maxlength="40" placeholder="Örn. D vitamini" autocomplete="off"></div><div><label for="supA">Not (isteğe bağlı)</label><input class="inp" type="text" id="supA" maxlength="60" placeholder="Örn. akşam yemekten sonra" autocomplete="off"></div></div>
   <button class="btn vio" id="supAdd">Takviye ekle</button>
   <div class="msg" id="supMsg" role="status"></div>
  </div>
@@ -547,10 +549,10 @@ const longD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'nu
 const shortD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 let st={start:null,drinks:[],notes:{}};
 const TMOK=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
-const SUP0=[{id:'c',n:'C vitamini',a:'Ocean · 1000 mg',tm:''},{id:'k',n:'Kolajen',a:'Nutraxin Beauty Collagen Complex',tm:''},{id:'m',n:'Magnezyum',a:'Ocean ExtraMag · 200 mg',tm:''}];
+const SUP0=[{id:'c',n:'C vitamini',a:'Ocean · 1000 mg',tm:'',b:false},{id:'k',n:'Kolajen',a:'Nutraxin Beauty Collagen Complex',tm:'',b:false},{id:'m',n:'Magnezyum',a:'Ocean ExtraMag · 200 mg',tm:'',b:false}];
 const SUPIC={c:'🍊',k:'✨',m:'🌙'};
 function cSup(o){const r={list:[],log:{}};const ok=o&&typeof o==='object'&&!Array.isArray(o);
- if(!ok||!Array.isArray(o.list))r.list=SUP0.map(x=>({...x}));else{const seen=new Set();for(const x of o.list){if(!x||typeof x!=='object')continue;const id=String(x.id||'').replace(/[^a-z0-9]/gi,'').slice(0,20),n=String(x.n||'').trim().slice(0,40);if(!id||!n||seen.has(id))continue;seen.add(id);r.list.push({id,n,a:String(x.a||'').slice(0,60),tm:/^\d\d:\d\d$/.test(x.tm)&&TMOK(x.tm)?x.tm:''})}}
+ if(!ok||!Array.isArray(o.list))r.list=SUP0.map(x=>({...x}));else{const seen=new Set();for(const x of o.list){if(!x||typeof x!=='object')continue;const id=String(x.id||'').replace(/[^a-z0-9]/gi,'').slice(0,20),n=String(x.n||'').trim().slice(0,40);if(!id||!n||seen.has(id))continue;seen.add(id);r.list.push({id,n,a:String(x.a||'').slice(0,60),tm:/^\d\d:\d\d$/.test(x.tm)&&TMOK(x.tm)?x.tm:'',b:x.b===true&&TMOK(x.tm)})}}
  const ids=new Set(r.list.map(x=>x.id));if(ok&&o.log&&typeof o.log==='object'&&!Array.isArray(o.log))for(const[k,v]of Object.entries(o.log)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v)){const a=[...new Set(v.map(String))].filter(x=>ids.has(x));if(a.length)r.log[k]=a}}
  return r}
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
@@ -726,7 +728,7 @@ function supTaken(k){return new Set((st.sup.log[k])||[])}
 function drawSup(){
  st.sup=cSup(st.sup);const k=key(today()),t=supTaken(k),L=st.sup.list;
  if(!L.length){$('supList').innerHTML='<p class="small mut" style="margin:0">Takviye listen boş. Takip sekmesinden ekleyebilirsin.</p>';$('supCount').textContent='';}
- else{$('supList').innerHTML=L.map(x=>{const on=t.has(x.id);return`<button type="button" class="sp${on?' on':''}" data-sup="${esc(x.id)}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="tx"><b>${esc(x.n)}</b><small>${esc(x.a)}${x.tm?(x.a?' · ':'')+'⏰ '+x.tm:''}</small></span><span class="ok">${on?'Aldım ✓':'Dokun'}</span></button>`}).join('');
+ else{$('supList').innerHTML=L.map(x=>{const on=t.has(x.id);return`<button type="button" class="sp${on?' on':''}" data-sup="${esc(x.id)}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="tx"><b>${esc(x.n)}</b><small>${esc(x.a)}${x.tm?(x.a?' · ':'')+(x.b?'🔔 ':'⏰ ')+x.tm:''}</small></span><span class="ok">${on?'Aldım ✓':'Dokun'}</span></button>`}).join('');
   const c=L.filter(x=>t.has(x.id)).length;$('supCount').textContent=c+'/'+L.length;$('supCount').classList.toggle('all',c===L.length)}
  drawSupEd()}
 function supToggle(id){const k=key(today()),a=st.sup.log[k]||[],i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);if(a.length)st.sup.log[k]=a;else delete st.sup.log[k];save();drawSup();
@@ -735,7 +737,7 @@ function supToggle(id){const k=key(today()),a=st.sup.log[k]||[],i=a.indexOf(id);
 function supLast7(id){let n=0;for(let i=0;i<7;i++){const k=key(addD(today(),-i));if((st.sup.log[k]||[]).includes(id))n++}return n}
 function drawSupEd(){const L=st.sup.list;
  if(!L.length){$('supEd').innerHTML='<li><span class="mut">Henüz takviye yok.</span></li>';return}
- $('supEd').innerHTML=L.map(x=>`<li><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.a)}</small></span><input class="inp" type="time" value="${x.tm}" data-stm="${esc(x.id)}" aria-label="${esc(x.n)} saati"><p class="d7">Son 7 günde ${supLast7(x.id)} gün alındı.</p><div class="ma"><button type="button" data-scal="${esc(x.id)}">📅 Her gün hatırlat</button><button type="button" class="x" data-sdel="${esc(x.id)}" aria-label="${esc(x.n)} sil">✕</button></div></li>`).join('')}
+ $('supEd').innerHTML=L.map(x=>`<li><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.a)}</small></span><input class="inp" type="time" value="${x.tm}" data-stm="${esc(x.id)}" aria-label="${esc(x.n)} saati"><p class="d7">Son 7 günde ${supLast7(x.id)} gün alındı.</p><div class="ma"><button type="button" class="tg${x.b?' on':''}" role="switch" aria-checked="${x.b}" data-sbell="${esc(x.id)}">${x.b?'🔔 Bildirim açık':'🔕 Bildirim kapalı'}</button><button type="button" class="x" data-sdel="${esc(x.id)}" aria-label="${esc(x.n)} sil">🗑️ Sil</button></div></li>`).join('')}
 function supMsg(t,bad){$('supMsg').style.color=bad?'var(--coral)':'';$('supMsg').textContent=t}
 function supIcs(x,now){
  const n=now||new Date(),z=n.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),[h,mi]=x.tm.split(':').map(Number),d=today(),s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,mi);
@@ -745,7 +747,7 @@ function supIcs(x,now){
 function supToCal(id){const x=st.sup.list.find(y=>y.id===id);if(!x)return;
  if(!x.tm){supMsg('Önce '+x.n+' için saat seç.',true);const i=document.querySelector(`[data-stm="${id}"]`);if(i)i.focus();return}
  const txt=supIcs(x),name='takviye-'+x.id+'.ics';
- shareFile(txt,name,['text/calendar','text/plain'],'Takvime ekle',()=>supMsg('Paylaşım ekranı kapandı. Takvim’i seçtiysen her gün '+x.tm+'’de hatırlatma gelecek.'),()=>{saveBlob(txt,'text/calendar',name);supMsg('Takvim dosyası hazırlandı. Açılan ekranda “Takvime ekle”ye dokun.')})}
+ shareFile(txt,name,['text/calendar','text/plain'],'Takvime ekle',()=>supMsg('Bildirim açık. Takvim’i seçtiysen her gün '+x.tm+'’de bildirim gelecek.'),()=>{saveBlob(txt,'text/calendar',name);supMsg('Takvim dosyası hazırlandı. Açılan ekranda “Takvime ekle”ye dokun.')})}
 // report
 const rp={kind:'w',a:today()};
 function rpRange(k,a){const y=a.getFullYear(),m=a.getMonth();if(k==='w'){const s=addD(a,-((a.getDay()+6)%7));return[s,addD(s,6)]}if(k==='m')return[new Date(y,m,1),new Date(y,m+1,0)];return[new Date(y,0,1),new Date(y,11,31)]}
@@ -943,11 +945,14 @@ $('bkLoad').addEventListener('click',()=>{let o=null;try{o=dec($('bkTxt').value)
 $('mmD').value=key(today());
 $('supList').addEventListener('click',e=>{const b=e.target.closest('[data-sup]');if(b)supToggle(b.dataset.sup)});
 $('supSet').addEventListener('click',()=>{document.querySelector('.tab[data-p=trk]').click();setTimeout(()=>$('supEdCard').scrollIntoView({behavior:'smooth',block:'start'}),60)});
-$('supEd').addEventListener('change',e=>{const i=e.target.closest('[data-stm]');if(!i)return;const x=st.sup.list.find(y=>y.id===i.dataset.stm);if(!x)return;x.tm=TMOK(i.value)?i.value:'';save();drawSup();supMsg(x.tm?x.n+' saati '+x.tm+' oldu. Bildirim için “Her gün hatırlat”a dokun.':x.n+' saati kaldırıldı.')});
-$('supEd').addEventListener('click',e=>{const c=e.target.closest('[data-scal]'),dl=e.target.closest('[data-sdel]');
- if(c){supToCal(c.dataset.scal);return}
- if(dl){if(!dl.classList.contains('arm')){dl.classList.add('arm');dl.textContent='Sil?';setTimeout(()=>{if(dl.isConnected){dl.classList.remove('arm');dl.textContent='✕'}},3000);return}
-  const id=dl.dataset.sdel;st.sup.list=st.sup.list.filter(y=>y.id!==id);for(const k of Object.keys(st.sup.log)){st.sup.log[k]=st.sup.log[k].filter(y=>y!==id);if(!st.sup.log[k].length)delete st.sup.log[k]}save();drawSup();supMsg('Takviye silindi.')}});
+$('supEd').addEventListener('change',e=>{const i=e.target.closest('[data-stm]');if(!i)return;const x=st.sup.list.find(y=>y.id===i.dataset.stm);if(!x)return;const was=x.b,old=x.tm;x.tm=TMOK(i.value)?i.value:'';if(x.tm===old)return;x.b=false;save();drawSup();supMsg(was?'Saat değişti, bildirimi kapattım. Önce iPhone Takvimi’ndeki eski “💊 '+x.n+' zamanı” etkinliğini sil, sonra bildirimi yeniden aç.':(x.tm?x.n+' saati '+x.tm+' oldu. İstersen bildirimi aç.':x.n+' saati kaldırıldı.'))});
+$('supEd').addEventListener('click',e=>{const c=e.target.closest('[data-sbell]'),dl=e.target.closest('[data-sdel]');
+ if(c){const x=st.sup.list.find(y=>y.id===c.dataset.sbell);if(!x)return;
+  if(x.b){x.b=false;save();drawSup();supMsg(x.n+' bildirimi uygulamada kapandı. Takvimdeki hatırlatmayı durdurmak için iPhone Takvimi’nde “💊 '+x.n+' zamanı” etkinliğine dokun, “Etkinliği Sil” ve “Gelecekteki tüm etkinlikleri sil” de.');return}
+  if(!x.tm){supMsg('Önce '+x.n+' için saat seç, sonra bildirimi aç.',true);const i=document.querySelector(`[data-stm="${x.id}"]`);if(i)i.focus();return}
+  x.b=true;save();drawSup();supToCal(x.id);return}
+ if(dl){if(!dl.classList.contains('arm')){dl.classList.add('arm');dl.textContent='Emin misin?';setTimeout(()=>{if(dl.isConnected){dl.classList.remove('arm');dl.textContent='🗑️ Sil'}},3000);return}
+  const id=dl.dataset.sdel,gone=st.sup.list.find(y=>y.id===id);st.sup.list=st.sup.list.filter(y=>y.id!==id);for(const k of Object.keys(st.sup.log)){st.sup.log[k]=st.sup.log[k].filter(y=>y!==id);if(!st.sup.log[k].length)delete st.sup.log[k]}save();drawSup();supMsg(gone&&gone.b?gone.n+' silindi. Takvimdeki hatırlatmayı da iPhone Takvimi’nden silmeyi unutma.':'Takviye silindi.')}});
 $('supAdd').addEventListener('click',()=>{const n=$('supN').value.trim(),a=$('supA').value.trim();if(!n){supMsg('Önce takviyenin adını yaz.',true);$('supN').focus();return}
  st.sup.list.push({id:'s'+Date.now().toString(36),n:n.slice(0,40),a:a.slice(0,60),tm:''});save();$('supN').value='';$('supA').value='';drawSup();supMsg(n+' eklendi. İstersen saatini seç.')});
 $('mmSave').addEventListener('click',()=>addMemo(false));$('mmCal').addEventListener('click',()=>addMemo(true));
