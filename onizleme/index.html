@@ -201,6 +201,14 @@ input[type=time].inp{-webkit-appearance:none;appearance:none}
 .ma{display:flex;gap:8px;margin-top:8px}
 .ma button{border:0;border-radius:12px;min-height:38px;padding:0 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:light-dark(#efe6ff,#2e2045);color:var(--vio)}
 .ma button.x{margin-left:auto;background:light-dark(#f4edf8,#2b1f35);color:var(--mut);min-width:40px}.ma button.x.arm{background:var(--coral);color:#fff}
+.sups{display:grid;gap:8px}
+.sp{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:18px;padding:10px 12px;font:inherit;cursor:pointer}
+.sp .ic{font-size:24px;line-height:1}.sp .tx{flex:1;min-width:0;display:flex;flex-direction:column}.sp .tx b{font-size:16px}.sp .tx small{color:var(--mut);font-size:12px;font-weight:700}
+.sp .ok{font-weight:800;font-size:13px;white-space:nowrap;color:var(--mut)}.sp.on .ok{color:#7dffc8}
+.supc{font-weight:800;font-size:13px;color:var(--mut)}.supc.all{color:#7dffc8}
+.supl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.supl .nm{flex:1 1 140px;min-width:0}.supl .nm b{display:block}.supl .nm small{color:var(--mut);font-size:12px}
+.supl input[type=time]{width:110px}.supl .d7{flex-basis:100%;font-size:12px;color:var(--mut);margin:-2px 0 0}
+.supl .ma{display:flex;gap:6px;flex-basis:100%}
 .memo .bell{color:var(--vio);font-size:12px;font-weight:800;margin-left:6px}
 /* report */
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:light-dark(#f4edf8,#2b1f35);border-radius:16px;padding:4px;margin-bottom:10px}
@@ -260,8 +268,8 @@ h2{letter-spacing:-.01em}
 @keyframes blink{0%,100%{filter:brightness(1.25);transform:scale(1.08)}50%{filter:brightness(.35);transform:scale(.9)}}
 @keyframes halo{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.5),0 0 12px 1px rgba(43,245,166,.4)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.5),0 0 24px 7px rgba(43,245,166,.75)}}
 /* 3D düğmeler */
-:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch),.kgl .x,.seg button.cur{--b1:#4d3160;--b2:#352143;--edge:#180b20;--fg:var(--ink);--glow:rgba(0,0,0,.6);--d:5px;position:relative;border:0;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--b1),var(--b2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2),0 var(--d) 0 var(--edge),0 calc(var(--d) + 8px) 18px -8px var(--glow);transform:translateY(0);transition:transform .07s ease,box-shadow .07s ease,filter .15s;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch):active:not(:disabled),.kgl .x:active{transform:translateY(calc(var(--d) - 1px));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 3px 8px rgba(0,0,0,.4),0 1px 0 var(--edge),0 3px 8px -4px var(--glow)}
+:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch,.sp),.kgl .x,.seg button.cur{--b1:#4d3160;--b2:#352143;--edge:#180b20;--fg:var(--ink);--glow:rgba(0,0,0,.6);--d:5px;position:relative;border:0;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--b1),var(--b2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2),0 var(--d) 0 var(--edge),0 calc(var(--d) + 8px) 18px -8px var(--glow);transform:translateY(0);transition:transform .07s ease,box-shadow .07s ease,filter .15s;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+:is(.btn,.wq button,.wrow button,.step button,.nav,.ma button,.kglink,.lv button,.ch,.sp):active:not(:disabled),.kgl .x:active{transform:translateY(calc(var(--d) - 1px));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 3px 8px rgba(0,0,0,.4),0 1px 0 var(--edge),0 3px 8px -4px var(--glow)}
 .btn{margin-bottom:var(--d)}
 .btn.primary{--b1:#ff6f8a;--b2:#ff2d55;--edge:#9c1030;--fg:#fff;--glow:rgba(255,45,85,.6)}
 .btn.vio{--b1:#b08aff;--b2:#7343f2;--edge:#3b1c9e;--fg:#fff;--glow:rgba(125,70,255,.6)}
@@ -281,6 +289,7 @@ h2{letter-spacing:-.01em}
 .ma button{--b1:#3e2f7a;--b2:#2b205a;--edge:#140e33;--fg:#d6c6ff;--d:3px}
 .ma button.x,.kgl .x{--b1:#46304f;--b2:#311f39;--edge:#150a19;--fg:var(--mut);--d:3px}
 .ma button.x.arm,.kgl .x.arm{--b1:#ff6f8a;--b2:#ff2d55;--edge:#9c1030;--fg:#fff}
+.sp{--b1:#3a2a52;--b2:#281c3c;--edge:#120a1d;--d:4px}.sp.on{--b1:#1d6b55;--b2:#12493a;--edge:#062019;--glow:rgba(24,185,138,.45)}
 .kglink{--b1:#4d3c18;--b2:#33280e;--edge:#170f03;--fg:var(--ink);--d:4px}
 .seg{background:rgba(0,0,0,.35);box-shadow:inset 0 2px 7px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.06)}
 .seg button.cur{--b1:#5e3a74;--b2:#432956;--edge:#1c0e26;--d:3px}
@@ -397,6 +406,11 @@ h2{letter-spacing:-.01em}
   <div class="wk" id="wk"></div>
  </div>
  <div class="card qcard" id="waterCard"><div class="trk" id="hmTrk" data-mode="w"></div></div>
+ <div class="card" id="supCard"><div class="bh"><h2>💊 Takviyelerim</h2><span class="supc" id="supCount"></span></div>
+  <p class="small mut" style="margin:0 0 8px">Aldığında dokun, yeşil yansın. Yanlışlıkla dokunduysan tekrar dokun.</p>
+  <div class="sups" id="supList"></div>
+  <button class="kglink" id="supSet"><span aria-hidden="true">⏰</span><span>Saat ve hatırlatma ayarla</span><i aria-hidden="true">›</i></button>
+ </div>
  <div class="card" id="noteCard"><h2>📝 Bugün nasılsın?</h2>
   <p class="small mut" style="margin:0">İçme isteğin: 1 hiç yok, 5 çok güçlü.</p>
   <div class="lv" id="hmLv"></div>
@@ -444,6 +458,13 @@ h2{letter-spacing:-.01em}
 </section>
 
 <section class="page" id="p-trk">
+ <div class="card" id="supEdCard"><h2>💊 Takviyeler</h2>
+  <p class="small mut" style="margin:0 0 6px">Her takviyeye saat koyabilirsin. “Her gün hatırlat” iPhone Takvimi’ne her gün tekrarlayan bir hatırlatma ekler, uygulama kapalıyken de bildirim gelir.</p>
+  <ul class="kgl supl" id="supEd"></ul>
+  <div class="kgf"><div><label for="supN">Yeni takviye</label><input class="inp" type="text" id="supN" maxlength="40" placeholder="Örn. D vitamini" autocomplete="off"></div><div><label for="supA">Not (isteğe bağlı)</label><input class="inp" type="text" id="supA" maxlength="60" placeholder="Örn. akşam yemekten sonra" autocomplete="off"></div></div>
+  <button class="btn vio" id="supAdd">Takviye ekle</button>
+  <div class="msg" id="supMsg" role="status"></div>
+ </div>
  <div class="card" id="rpCard"><h2>Rapor</h2>
   <div class="seg" id="rpKind"><button type="button" data-k="w" class="cur">Haftalık</button><button type="button" data-k="m">Aylık</button><button type="button" data-k="y">Yıllık</button></div>
   <div class="cal-h"><button class="nav" id="rpPrev" aria-label="Önceki dönem">‹</button><b class="rl" id="rpLbl"></b><button class="nav" id="rpNext" aria-label="Sonraki dönem">›</button></div>
@@ -525,8 +546,15 @@ const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth()
 const longD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
 const shortD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 let st={start:null,drinks:[],notes:{}};
+const TMOK=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+const SUP0=[{id:'c',n:'C vitamini',a:'Ocean · 1000 mg',tm:''},{id:'k',n:'Kolajen',a:'Nutraxin Beauty Collagen Complex',tm:''},{id:'m',n:'Magnezyum',a:'Ocean ExtraMag · 200 mg',tm:''}];
+const SUPIC={c:'🍊',k:'✨',m:'🌙'};
+function cSup(o){const r={list:[],log:{}};const ok=o&&typeof o==='object'&&!Array.isArray(o);
+ if(!ok||!Array.isArray(o.list))r.list=SUP0.map(x=>({...x}));else{const seen=new Set();for(const x of o.list){if(!x||typeof x!=='object')continue;const id=String(x.id||'').replace(/[^a-z0-9]/gi,'').slice(0,20),n=String(x.n||'').trim().slice(0,40);if(!id||!n||seen.has(id))continue;seen.add(id);r.list.push({id,n,a:String(x.a||'').slice(0,60),tm:/^\d\d:\d\d$/.test(x.tm)&&TMOK(x.tm)?x.tm:''})}}
+ const ids=new Set(r.list.map(x=>x.id));if(ok&&o.log&&typeof o.log==='object'&&!Array.isArray(o.log))for(const[k,v]of Object.entries(o.log)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v)){const a=[...new Set(v.map(String))].filter(x=>ids.has(x));if(a.length)r.log[k]=a}}
+ return r}
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
-function fix(){if(!isObj(st))st={start:null,drinks:[]};if(!Array.isArray(st.drinks))st.drinks=[];for(const f of ['notes','sleep','weight','ml'])if(!isObj(st[f]))st[f]={};if(!Array.isArray(st.memos))st.memos=[];
+function fix(){if(!isObj(st))st={start:null,drinks:[]};if(!Array.isArray(st.drinks))st.drinks=[];for(const f of ['notes','sleep','weight','ml'])if(!isObj(st[f]))st[f]={};if(!Array.isArray(st.memos))st.memos=[];st.sup=cSup(st.sup);
  let mig=false;if('water' in st){const g=cW(st.water);for(const[k,n]of Object.entries(g))if(!st.ml[k])st.ml[k]=n*GLASS;delete st.water;mig=true}return mig}
 function load(){try{const v=localStorage.getItem(K);if(v){st=JSON.parse(v);if(fix())save();return}const o=localStorage.getItem(OLD);if(o){const k=key(new Date(+o));st={start:k,drinks:[k]};save()}}catch(e){}fix()}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
@@ -692,6 +720,32 @@ function drawMemos(){
  const a=[...st.memos].sort((x,y)=>(y.d+(y.tm||'99'))<(x.d+(x.tm||'99'))?-1:1);
  if(!a.length){$('mmList').innerHTML='<li><span class="mut">Henüz başka not yok. Yukarıdan yazabilirsin.</span></li>';return}
  $('mmList').innerHTML=a.map(m=>`<li><div class="h"><span>${esc(longD(parse(m.d)))}${m.tm?' · '+m.tm:''}${m.r!==''?`<span class="bell">🔔 ${RL[m.r]}</span>`:''}</span></div><p>${esc(m.t)}</p><div class="ma"><button type="button" data-cal="${m.id}">📅 Takvime yaz</button><button type="button" class="x" data-mdel="${m.id}" aria-label="Notu sil">✕</button></div></li>`).join('')}
+// supplements
+function supIc(x){return SUPIC[x.id]||'💊'}
+function supTaken(k){return new Set((st.sup.log[k])||[])}
+function drawSup(){
+ st.sup=cSup(st.sup);const k=key(today()),t=supTaken(k),L=st.sup.list;
+ if(!L.length){$('supList').innerHTML='<p class="small mut" style="margin:0">Takviye listen boş. Takip sekmesinden ekleyebilirsin.</p>';$('supCount').textContent='';}
+ else{$('supList').innerHTML=L.map(x=>{const on=t.has(x.id);return`<button type="button" class="sp${on?' on':''}" data-sup="${esc(x.id)}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="tx"><b>${esc(x.n)}</b><small>${esc(x.a)}${x.tm?(x.a?' · ':'')+'⏰ '+x.tm:''}</small></span><span class="ok">${on?'Aldım ✓':'Dokun'}</span></button>`}).join('');
+  const c=L.filter(x=>t.has(x.id)).length;$('supCount').textContent=c+'/'+L.length;$('supCount').classList.toggle('all',c===L.length)}
+ drawSupEd()}
+function supToggle(id){const k=key(today()),a=st.sup.log[k]||[],i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);if(a.length)st.sup.log[k]=a;else delete st.sup.log[k];save();drawSup();
+ const x=st.sup.list.find(y=>y.id===id);if(!x)return;const L=st.sup.list,c=L.filter(y=>supTaken(k).has(y.id)).length;
+ if(i<0)toast(c===L.length?'Bugünkü takviyeler tamam! 💊':x.n+' alındı',c===L.length?'Hepsini aldın, aferin sana.':c+'/'+L.length+' tamam.');}
+function supLast7(id){let n=0;for(let i=0;i<7;i++){const k=key(addD(today(),-i));if((st.sup.log[k]||[]).includes(id))n++}return n}
+function drawSupEd(){const L=st.sup.list;
+ if(!L.length){$('supEd').innerHTML='<li><span class="mut">Henüz takviye yok.</span></li>';return}
+ $('supEd').innerHTML=L.map(x=>`<li><span class="ic" aria-hidden="true">${supIc(x)}</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.a)}</small></span><input class="inp" type="time" value="${x.tm}" data-stm="${esc(x.id)}" aria-label="${esc(x.n)} saati"><p class="d7">Son 7 günde ${supLast7(x.id)} gün alındı.</p><div class="ma"><button type="button" data-scal="${esc(x.id)}">📅 Her gün hatırlat</button><button type="button" class="x" data-sdel="${esc(x.id)}" aria-label="${esc(x.n)} sil">✕</button></div></li>`).join('')}
+function supMsg(t,bad){$('supMsg').style.color=bad?'var(--coral)':'';$('supMsg').textContent=t}
+function supIcs(x,now){
+ const n=now||new Date(),z=n.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),[h,mi]=x.tm.split(':').map(Number),d=today(),s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,mi);
+ const title='💊 '+x.n+' zamanı';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alkolsuz Gunlerim//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:takviye-'+x.id+'-'+z+'@alkolsuz-gunlerim','DTSTAMP:'+z,'DTSTART:'+loc(s),'DTEND:'+loc(new Date(s.getTime()+5*6e4)),'RRULE:FREQ=DAILY','SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc((x.a?x.a+'\n':'')+'Aldığında uygulamada dokunmayı unutma.'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR'];
+ return L.map(fold).join('\r\n')+'\r\n'}
+function supToCal(id){const x=st.sup.list.find(y=>y.id===id);if(!x)return;
+ if(!x.tm){supMsg('Önce '+x.n+' için saat seç.',true);const i=document.querySelector(`[data-stm="${id}"]`);if(i)i.focus();return}
+ const txt=supIcs(x),name='takviye-'+x.id+'.ics';
+ shareFile(txt,name,['text/calendar','text/plain'],'Takvime ekle',()=>supMsg('Paylaşım ekranı kapandı. Takvim’i seçtiysen her gün '+x.tm+'’de hatırlatma gelecek.'),()=>{saveBlob(txt,'text/calendar',name);supMsg('Takvim dosyası hazırlandı. Açılan ekranda “Takvime ekle”ye dokun.')})}
 // report
 const rp={kind:'w',a:today()};
 function rpRange(k,a){const y=a.getFullYear(),m=a.getMonth();if(k==='w'){const s=addD(a,-((a.getDay()+6)%7));return[s,addD(s,6)]}if(k==='m')return[new Date(y,m,1),new Date(y,m+1,0)];return[new Date(y,0,1),new Date(y,11,31)]}
@@ -767,7 +821,7 @@ function drawWeek(){const t=today(),m=addD(t,-((t.getDay()+6)%7)),set=new Set(st
  $('wk').innerHTML=h;$('wkSum').textContent=n?n+' yeşil ışık 💚':'İlk yeşil ışık yakında';}
 $('wk').addEventListener('click',e=>{const b=e.target.closest('.pd');if(!b||b.disabled)return;openSheet(b.dataset.k)});
 document.addEventListener('click',e=>{const w=e.target.closest('.wq button[data-ml]');if(w)burst(w,['💧','✨']);if(e.target.closest('#hmSave,#mmSave'))burst(e.target.closest('button'),['💖','✨','🌸']);if(e.target.closest('#chNo'))burst(e.target.closest('#chNo'),['💚','✨'])},true);
-window.alkTest={confetti,drawNotes,ESP,espri,get joke(){return joke},makeIcs,jpegToPdf,rpStats,rpRows,cMemo,cM,get st(){return st}};
+window.alkTest={supIcs,cSup,drawSup,confetti,drawNotes,ESP,espri,get joke(){return joke},makeIcs,jpegToPdf,rpStats,rpRows,cMemo,cM,get st(){return st}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function drawLv(el,v){el.dataset.v=v||0;el.innerHTML=LV.map(x=>`<button type="button" data-l="${x[0]}" class="${x[0]===+v?'cur':''}" aria-pressed="${x[0]===+v}" aria-label="İstek ${x[0]}: ${x[2]}"><span class="e">${x[1]}</span>${x[0]} · ${x[2]}</button>`).join('')}
 function bindLv(el){el.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const l=+b.dataset.l;drawLv(el,+el.dataset.v===l?0:l);if(el.id==='hmLv')hmDirty=true})}
@@ -824,7 +878,7 @@ function drawHealth(){
   try{localStorage.setItem('alkolsuz-onizleme-gorulen',done.length)}catch(e){}}
 }
 function drawSlow(){
- $('setup').hidden=!!st.start;
+ $('setup').hidden=!!st.start;drawSup();
  const z=streaks();$('cur').textContent=z.cur;$('best').textContent=z.best;$('m30').textContent=z.m30;$('tot').textContent=z.tot;drawBadges(z);
  $('startInfo').textContent=st.start?'Kayıtlar '+shortD(parse(st.start))+' tarihinden başlıyor.':'Henüz başlangıç seçilmedi.';
  drawCal();drawHist();drawNotes();fillHome();drawHealth();drawTrack($('hmTrk'),key(today()));drawTrack($('hmSl'),key(today()));drawTrackPage();drawMemos();drawWeek();
@@ -872,21 +926,30 @@ $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.ge
 $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
 // setup
 $('st').max=key(today());
-$('go').addEventListener('click',()=>{const v=$('st').value;if(!v||parse(v)>today())return;st={start:v,drinks:[v],notes:st.notes||{},ml:st.ml||{},memos:st.memos||[],sleep:st.sleep||{},weight:st.weight||{}};save();drawSlow();tick();toast('Sayaç başladı','Her alkolsüz gün burada birikecek.')});
+$('go').addEventListener('click',()=>{const v=$('st').value;if(!v||parse(v)>today())return;st={start:v,drinks:[v],notes:st.notes||{},ml:st.ml||{},memos:st.memos||[],sleep:st.sleep||{},weight:st.weight||{},sup:cSup(st.sup)};save();drawSlow();tick();toast('Sayaç başladı','Her alkolsüz gün burada birikecek.')});
 // reset
 $('reset').addEventListener('click',()=>{$('confirm').hidden=false});
 $('no').addEventListener('click',()=>{$('confirm').hidden=true});
-$('yes').addEventListener('click',()=>{st={start:null,drinks:[],notes:{},ml:{},memos:[],sleep:{},weight:{}};save();hmDirty=false;try{localStorage.removeItem('alkolsuz-onizleme-gorulen');localStorage.removeItem('alkolsuz-onizleme-rozet')}catch(e){}$('confirm').hidden=true;drawSlow();tick();document.querySelector('.tab[data-p=home]').click()});
+$('yes').addEventListener('click',()=>{st={start:null,drinks:[],notes:{},ml:{},memos:[],sleep:{},weight:{},sup:cSup(null)};save();hmDirty=false;try{localStorage.removeItem('alkolsuz-onizleme-gorulen');localStorage.removeItem('alkolsuz-onizleme-rozet')}catch(e){}$('confirm').hidden=true;drawSlow();tick();document.querySelector('.tab[data-p=home]').click()});
 // backup
 const enc=o=>'ALKOLSUZ-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const dec=t=>{const m=String(t).trim().match(/ALKOLSUZ-([A-Za-z0-9+/=]+)/);if(!m)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.start!=='string'||!Array.isArray(o.drinks)||!o.drinks.every(x=>/^\d{4}-\d\d-\d\d$/.test(x)))return null;const notes={};if(o.notes&&typeof o.notes==='object'&&!Array.isArray(o.notes))for(const[k,n]of Object.entries(o.notes)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&n&&typeof n==='object'){const t=String(n.t||'').slice(0,500),l=Math.max(0,Math.min(5,parseInt(n.l)||0));if(t||l)notes[k]={t,l}}}const ml=cM(o.ml);for(const[k,n]of Object.entries(cW(o.water)))if(!ml[k])ml[k]=n*GLASS;return{start:o.start,drinks:o.drinks,notes,ml,memos:cMemo(o.memos),sleep:cS(o.sleep),weight:cK(o.weight)}};
+const dec=t=>{const m=String(t).trim().match(/ALKOLSUZ-([A-Za-z0-9+/=]+)/);if(!m)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.start!=='string'||!Array.isArray(o.drinks)||!o.drinks.every(x=>/^\d{4}-\d\d-\d\d$/.test(x)))return null;const notes={};if(o.notes&&typeof o.notes==='object'&&!Array.isArray(o.notes))for(const[k,n]of Object.entries(o.notes)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&n&&typeof n==='object'){const t=String(n.t||'').slice(0,500),l=Math.max(0,Math.min(5,parseInt(n.l)||0));if(t||l)notes[k]={t,l}}}const ml=cM(o.ml);for(const[k,n]of Object.entries(cW(o.water)))if(!ml[k])ml[k]=n*GLASS;return{start:o.start,drinks:o.drinks,notes,ml,memos:cMemo(o.memos),sleep:cS(o.sleep),weight:cK(o.weight),sup:cSup(o.sup)}};
 $('bkSave').addEventListener('click',async()=>{if(!st.start){$('bkMsg').textContent='Önce sayacı başlat.';return}const c=enc(st);let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}if(!ok){$('bkBox').hidden=false;$('bkTxt').value=c;$('bkTxt').focus();$('bkTxt').select()}
  const now=new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});try{localStorage.setItem('alkolsuz-onizleme-yedek',now)}catch(e){}$('bkLast').textContent='Son yedek: '+now;
  $('bkMsg').textContent=ok?'Yedek kodu kopyalandı. Notlar’a yapıştırıp sakla.':'Kodu basılı tutup kopyala, Notlar’a yapıştır.'});
 $('bkOpen').addEventListener('click',()=>{$('bkBox').hidden=!$('bkBox').hidden});
-$('bkLoad').addEventListener('click',()=>{let o=null;try{o=dec($('bkTxt').value)}catch(e){}if(!o){$('bkMsg').textContent='Kod okunamadı. Tamamını yapıştırdığından emin ol.';return}st=o;save();drawSlow();tick();$('bkBox').hidden=true;hmDirty=false;drawSlow();$('bkMsg').textContent='Kayıtlar geri yüklendi: '+o.drinks.length+' içilen gün, '+Object.keys(o.notes).length+' not, '+Object.keys(o.weight).length+' kilo, '+Object.keys(o.ml).length+' gün su, '+Object.keys(o.sleep).length+' gün uyku, '+o.memos.length+' not defteri kaydı.'});
+$('bkLoad').addEventListener('click',()=>{let o=null;try{o=dec($('bkTxt').value)}catch(e){}if(!o){$('bkMsg').textContent='Kod okunamadı. Tamamını yapıştırdığından emin ol.';return}st=o;save();drawSlow();tick();$('bkBox').hidden=true;hmDirty=false;drawSlow();$('bkMsg').textContent='Kayıtlar geri yüklendi: '+o.drinks.length+' içilen gün, '+Object.keys(o.notes).length+' not, '+Object.keys(o.weight).length+' kilo, '+Object.keys(o.ml).length+' gün su, '+Object.keys(o.sleep).length+' gün uyku, '+o.memos.length+' not defteri kaydı, '+o.sup.list.length+' takviye.'});
 // memos + report bindings
 $('mmD').value=key(today());
+$('supList').addEventListener('click',e=>{const b=e.target.closest('[data-sup]');if(b)supToggle(b.dataset.sup)});
+$('supSet').addEventListener('click',()=>{document.querySelector('.tab[data-p=trk]').click();setTimeout(()=>$('supEdCard').scrollIntoView({behavior:'smooth',block:'start'}),60)});
+$('supEd').addEventListener('change',e=>{const i=e.target.closest('[data-stm]');if(!i)return;const x=st.sup.list.find(y=>y.id===i.dataset.stm);if(!x)return;x.tm=TMOK(i.value)?i.value:'';save();drawSup();supMsg(x.tm?x.n+' saati '+x.tm+' oldu. Bildirim için “Her gün hatırlat”a dokun.':x.n+' saati kaldırıldı.')});
+$('supEd').addEventListener('click',e=>{const c=e.target.closest('[data-scal]'),dl=e.target.closest('[data-sdel]');
+ if(c){supToCal(c.dataset.scal);return}
+ if(dl){if(!dl.classList.contains('arm')){dl.classList.add('arm');dl.textContent='Sil?';setTimeout(()=>{if(dl.isConnected){dl.classList.remove('arm');dl.textContent='✕'}},3000);return}
+  const id=dl.dataset.sdel;st.sup.list=st.sup.list.filter(y=>y.id!==id);for(const k of Object.keys(st.sup.log)){st.sup.log[k]=st.sup.log[k].filter(y=>y!==id);if(!st.sup.log[k].length)delete st.sup.log[k]}save();drawSup();supMsg('Takviye silindi.')}});
+$('supAdd').addEventListener('click',()=>{const n=$('supN').value.trim(),a=$('supA').value.trim();if(!n){supMsg('Önce takviyenin adını yaz.',true);$('supN').focus();return}
+ st.sup.list.push({id:'s'+Date.now().toString(36),n:n.slice(0,40),a:a.slice(0,60),tm:''});save();$('supN').value='';$('supA').value='';drawSup();supMsg(n+' eklendi. İstersen saatini seç.')});
 $('mmSave').addEventListener('click',()=>addMemo(false));$('mmCal').addEventListener('click',()=>addMemo(true));
 $('mmList').addEventListener('click',e=>{const c=e.target.closest('[data-cal]'),dl=e.target.closest('[data-mdel]');
  if(c){const m=st.memos.find(x=>x.id===c.dataset.cal);if(m)memoToCal(m);return}
