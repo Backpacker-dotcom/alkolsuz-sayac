@@ -128,6 +128,28 @@ textarea{min-height:80px;font:13px/1.4 ui-monospace,monospace;word-break:break-a
 .src a{color:var(--vio)}
 .warn{background:#ffe1e4;color:#7a1020;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none;font-weight:700}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* badges */
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.bh span{font-size:13px;font-weight:800;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;font-size:12px;font-weight:800;color:var(--mut);line-height:1.2}
+.bd .md{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:light-dark(#f1eaf5,#2b1f35);filter:grayscale(1);opacity:.45}
+.bd.on{color:var(--ink)}.bd.on .md{filter:none;opacity:1;box-shadow:0 6px 16px light-dark(rgba(123,63,228,.25),rgba(0,0,0,.5)),inset 0 0 0 3px rgba(255,255,255,.55)}
+.bd.nx .md{opacity:.8;outline:2px dashed var(--sun);outline-offset:3px}
+.bd small{font-size:11px;color:var(--pink);font-weight:800}
+/* notes */
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+.lv button{border:2px solid transparent;border-radius:14px;padding:6px 2px;font:inherit;font-weight:800;font-size:12px;background:light-dark(#f4edf8,#2b1f35);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;min-height:60px}
+.lv button .e{font-size:22px;line-height:1.2}
+.lv button.cur{border-color:var(--pink);background:light-dark(#fde7f6,#3d1c36)}
+textarea.note{font:16px/1.45 Nunito,system-ui,sans-serif;word-break:normal;min-height:84px;margin:10px 0 10px;resize:vertical}
+.notes li{padding:12px 0;border-bottom:1px solid var(--line)}.notes li:last-child{border:0}
+.notes .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.notes p{margin:6px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes .dk{color:var(--coral);font-size:12px;font-weight:800;margin-left:6px}
+.lvp{flex:none;display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#24142b}
+.l1{background:#c9f5e4}.l2{background:#e3f6c4}.l3{background:#ffe7a8}.l4{background:#ffd0b5}.l5{background:#ffc1c8}
+.day.nt::before{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--sun)}
+.sheet{max-height:92vh;overflow-y:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="app">
@@ -154,18 +176,26 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
  </div>
  <div class="card quote"><div class="k">Bugünün mesajı</div><p id="quote"></p></div>
  <div class="card"><div class="body-now"><div class="ic" aria-hidden="true">💚</div><div id="nowFact"></div></div></div>
+ <div class="card"><h2>Bugün nasılsın?</h2>
+  <p class="small mut" style="margin:0">Bugün içme isteğin ne kadardı? 1 hiç yok, 5 çok güçlü.</p>
+  <div class="lv" id="hmLv"></div>
+  <textarea class="note" id="hmTxt" maxlength="500" placeholder="Kısa bir not: bugün nasıl hissettin?"></textarea>
+  <button class="btn vio" id="hmSave">Notu kaydet</button>
+ </div>
  <div class="card"><h2>Bugüne kadar</h2>
   <div class="stats"><div class="stat s1"><b id="cur">0</b><span>şu anki seri</span></div><div class="stat s2"><b id="best">0</b><span>en uzun seri</span></div><div class="stat s3"><b id="m30">0</b><span>son 30 günde içilen</span></div><div class="stat s4"><b id="tot">0</b><span>toplam alkolsüz gün</span></div></div>
  </div>
+ <div class="card"><div class="bh"><h2>Rozetlerim</h2><span id="bdCount"></span></div><div class="badges" id="badges"></div></div>
 </section>
 
 <section class="page" id="p-cal">
  <div class="card">
   <div class="cal-h"><button class="nav" id="prev" aria-label="Önceki ay">‹</button><b id="mon"></b><button class="nav" id="next" aria-label="Sonraki ay">›</button></div>
   <div class="grid" id="cal"></div>
-  <div class="legend"><span><i style="background:var(--mint)"></i>alkolsüz</span><span><i style="background:var(--coral)"></i>içilen gün</span><span><i style="background:var(--vio);border-radius:50%"></i>bugün</span></div>
-  <div class="tip"><span aria-hidden="true">👆</span><span>Bir güne dokun, açılan pencereden “İçtim” ya da “İçmedim” seç.</span></div>
+  <div class="legend"><span><i style="background:var(--mint)"></i>alkolsüz</span><span><i style="background:var(--coral)"></i>içilen gün</span><span><i style="background:var(--vio);border-radius:50%"></i>bugün</span><span><i style="background:var(--sun);border-radius:50%"></i>notlu gün</span></div>
+  <div class="tip"><span aria-hidden="true">👆</span><span>Bir güne dokun, “İçtim” ya da “İçmedim” seç. O güne not da ekleyebilirsin.</span></div>
  </div>
+ <div class="card"><h2>Günlük notlarım</h2><ul class="notes" id="notes"></ul></div>
  <div class="card"><h2>İçilen günler</h2><ul class="hist" id="hist"></ul></div>
 </section>
 
@@ -204,7 +234,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
  <div class="grab"></div>
  <h3 id="shDate"></h3><p class="q">Bu gün alkol içtin mi?</p>
  <div class="choice"><button class="ch yes" id="chYes"><span class="e">✕</span>İçtim</button><button class="ch no" id="chNo"><span class="e">✓</span>İçmedim</button></div>
- <button class="btn ghost" id="shClose">Kapat</button>
+ <p class="q" style="margin:4px 0 0">İçme isteğin ne kadardı?</p>
+ <div class="lv" id="shLv"></div>
+ <textarea class="note" id="shTxt" maxlength="500" placeholder="Bu gün nasıl hissettin?"></textarea>
+ <div class="row" style="margin-bottom:4px"><button class="btn vio" id="shSave">Notu kaydet</button><button class="btn ghost" id="shClose">Kapat</button></div>
 </div>
 <div class="toast" id="toast" role="status"><b id="toastT"></b><span id="toastB"></span></div>
 <script>
@@ -219,8 +252,9 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 const longD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
 const shortD=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-let st={start:null,drinks:[]};
-function load(){try{const v=localStorage.getItem(K);if(v){st=JSON.parse(v);return}const o=localStorage.getItem(OLD);if(o){const k=key(new Date(+o));st={start:k,drinks:[k]};save()}}catch(e){}}
+let st={start:null,drinks:[],notes:{}};
+function fix(){if(!st||typeof st!=='object')st={start:null,drinks:[]};if(!Array.isArray(st.drinks))st.drinks=[];if(!st.notes||typeof st.notes!=='object'||Array.isArray(st.notes))st.notes={}}
+function load(){try{const v=localStorage.getItem(K);if(v){st=JSON.parse(v);fix();return}const o=localStorage.getItem(OLD);if(o){const k=key(new Date(+o));st={start:k,drinks:[k]};save()}}catch(e){}fix()}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 let view=new Date(today().getFullYear(),today().getMonth(),1);
 function lastDrink(){const s=[...st.drinks].sort();return s.length?s[s.length-1]:null}
@@ -228,7 +262,7 @@ function cleanFrom(){const l=lastDrink();return l?addD(parse(l),1):(st.start?par
 function streaks(){
  if(!st.start)return{best:0,cur:0,tot:0,m30:0};
  const set=new Set(st.drinks);let d=parse(st.start),t=today(),run=0,best=0,tot=0,m30=0;const lim=addD(t,-29);
- while(d<=t){if(set.has(key(d))){run=0;if(d>=lim)m30++}else{run++;tot++;if(run>best)best=run}d=addD(d,1)}
+ while(d<=t){const isT=+d===+t;if(set.has(key(d))){run=0;if(d>=lim)m30++}else if(!isT){run++;tot++;if(run>best)best=run}d=addD(d,1)}
  return{best,cur:run,tot,m30};
 }
 const H=[
@@ -263,6 +297,28 @@ const G=[
 ['g5','Ruh hali ve enerji',1440,'Ruh hali birkaç haftada, çok içenlerde bir iki ayda düzelir.'],
 ['g6','Kalp ve uzun vadeli riskler',8760,'Kalp, felç ve kanser riskleri bir yıl sonra düşmeye başlar.']];
 const Q=['Bugün de kendine iyi davrandın. Bu küçük bir şey değil.','Her alkolsüz gün karaciğerine bir teşekkür mektubu.','Zor anlar geçer, sen kalırsın.','Bugünkü sen, dünkü senden biraz daha güçlü.','Kendine verdiğin sözü tutuyorsun. Bununla gurur duy.','Sabahları dinç uyanmak en güzel ödül.','Bir gün, sonra bir gün daha. Hepsi bu kadar basit.','Vücudun şu anda sessizce kendini onarıyor.','Canın çektiğinde bir bardak su iç ve on dakika bekle. Geçecek.','Sevdiklerin seni daha parlak görüyor.','Bugün aldığın karar yarınki sağlığın.','Kendine nazik ol. Mükemmel olmak zorunda değilsin, devam etmek yeter.','Cildin, uykun, kalbin, hepsi seninle birlikte iyileşiyor.','Her sabah yeni bir başlangıç.','Biriktirdiğin her gün senin emeğin.','Zor bir an gelirse bir yürüyüşe çık, nefes al.','Alkolsüz bir akşam, net bir sabah demek.','Sen bu yolu yürüyebilecek kadar güçlüsün.','Bugün kendin için yaptığın en iyi şey bu olabilir.','Kendini ödüllendir: güzel bir çay, sevdiğin bir müzik.','Geçmiş günler ders, bugünkü gün fırsat.','Karaciğer en sabırlı dostundur. Ona zaman veriyorsun.','Gülümse, bu sayılar senin başarın.','İyileşme her gün biraz daha ilerliyor.','Kendine yatırım yapıyorsun ve getirisi sağlık.','Her alkolsüz gün geleceğine bir hediye.','Yorulursan dinlen, ama vazgeçme.','Bu yolculukta yalnız değilsin.','Bugün de başardın. Yarın da başaracaksın.','Senin hikayen her gün daha güzel yazılıyor.'];
+const B=[[1,'İlk gün','🌱','#b8f2d9','#4fd1a0'],[3,'3 gün','✨','#fff1b0','#ffc23d'],[7,'1 hafta','🌟','#ffe08a','#ff9f2e'],[14,'2 hafta','🌸','#ffd1ea','#f06ab8'],[30,'1 ay','🏅','#ffd59e','#ff7a5c'],[60,'2 ay','💎','#c9e2ff','#5b7cfa'],[90,'3 ay','🌈','#e6d4ff','#9b6bff'],[100,'100 gün','💯','#ffc9cf','#ff5e6c'],[180,'6 ay','🦋','#c4f1ff','#2bb3e0'],[270,'9 ay','🌻','#fff0a0','#f0b400'],[365,'1 yıl','🏆','#ffe59a','#e8a100'],[730,'2 yıl','👑','#f5d0ff','#b04fe0'],[1825,'5 yıl','🌞','#ffe2b8','#ff8a3d']];
+const LV=[[1,'😌','Hiç'],[2,'🙂','Az'],[3,'😐','Orta'],[4,'😣','Güçlü'],[5,'😫','Çok']];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawLv(el,v){el.dataset.v=v||0;el.innerHTML=LV.map(x=>`<button type="button" data-l="${x[0]}" class="${x[0]===+v?'cur':''}" aria-pressed="${x[0]===+v}" aria-label="İstek ${x[0]}: ${x[2]}"><span class="e">${x[1]}</span>${x[0]} · ${x[2]}</button>`).join('')}
+function bindLv(el){el.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const l=+b.dataset.l;drawLv(el,+el.dataset.v===l?0:l);if(el.id==='hmLv')hmDirty=true})}
+function setNote(k,t,l){t=String(t||'').trim().slice(0,500);l=Math.max(0,Math.min(5,parseInt(l)||0));if(!t&&!l)delete st.notes[k];else st.notes[k]={t,l};save()}
+let hmDirty=false;
+function fillHome(){if(hmDirty||document.activeElement===$('hmTxt'))return;const n=st.notes[key(today())]||{};$('hmTxt').value=n.t||'';drawLv($('hmLv'),n.l||0)}
+function drawNotes(){
+ const ks=Object.keys(st.notes).sort().reverse();
+ if(!ks.length){$('notes').innerHTML='<li><span class="mut">Henüz not yok. Sayaç sayfasındaki “Bugün nasılsın?” kartından ya da takvimde bir güne dokunarak ekleyebilirsin.</span></li>';return}
+ const set=new Set(st.drinks);
+ $('notes').innerHTML=ks.map(k=>{const n=st.notes[k],l=+n.l||0;return `<li><div class="h"><span>${esc(longD(parse(k)))}${set.has(k)?'<span class="dk">içilen gün</span>':''}</span>${l?`<span class="lvp l${l}">İstek ${l}/5</span>`:''}</div>${n.t?`<p>${esc(n.t)}</p>`:''}</li>`}).join('');
+}
+function drawBadges(z){
+ const won=B.filter(b=>z.best>=b[0]),nx=B.find(b=>z.best<b[0]);
+ $('bdCount').textContent=won.length+'/'+B.length;
+ $('badges').innerHTML=B.map(b=>{const on=z.best>=b[0],isN=b===nx;return `<div class="bd${on?' on':''}${isN?' nx':''}"><div class="md" style="${on?`background:linear-gradient(135deg,${b[3]},${b[4]})`:''}" aria-hidden="true">${b[2]}</div>${b[1]}${isN?`<small>${b[0]-z.cur} gün kaldı</small>`:''}</div>`}).join('');
+ if(won.length){const seen=+(localStorage.getItem('alkolsuz-rozet')||0);
+  if(won.length>seen){const b=won[won.length-1];setTimeout(()=>toast('Yeni rozet: '+b[1]+' '+b[2],'Tebrikler, bir rozet daha kazandın!'),4800)}
+  try{localStorage.setItem('alkolsuz-rozet',won.length)}catch(e){}}
+}
 const fmtDur=h=>h<24?Math.ceil(h)+' saat':h<168?Math.round(h/24)+' gün':h<720?Math.round(h/168)+' hafta':h<8760?Math.round(h/720)+' ay':Math.round(h/8760)+' yıl';
 function toast(t,b){$('toastT').textContent=t;$('toastB').textContent=b||'';$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),3800)}
 function drawCal(){
@@ -273,7 +329,7 @@ function drawCal(){
  let h=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(x=>`<div class="wd">${x}</div>`).join('')+'<div></div>'.repeat(first);
  for(let i=1;i<=days;i++){const d=new Date(y,m,i),k=key(d);let c='day';const fut=d>t;
   if(fut)c+=' fut';else if(set.has(k))c+=' drink';else if(s&&d>=s)c+=' clean';else c+=' pre';
-  if(+d===+t)c+=' today';
+  if(+d===+t)c+=' today';if(st.notes[k])c+=' nt';
   h+=`<button class="${c}" data-k="${k}" ${fut?'disabled':''} aria-label="${shortD(d)}">${i}</button>`}
  $('cal').innerHTML=h;
 }
@@ -298,9 +354,9 @@ function drawHealth(){
 }
 function drawSlow(){
  $('setup').hidden=!!st.start;
- const z=streaks();$('cur').textContent=z.cur;$('best').textContent=z.best;$('m30').textContent=z.m30;$('tot').textContent=z.tot;
+ const z=streaks();$('cur').textContent=z.cur;$('best').textContent=z.best;$('m30').textContent=z.m30;$('tot').textContent=z.tot;drawBadges(z);
  $('startInfo').textContent=st.start?'Kayıtlar '+shortD(parse(st.start))+' tarihinden başlıyor.':'Henüz başlangıç seçilmedi.';
- drawCal();drawHist();drawHealth();
+ drawCal();drawHist();drawNotes();fillHome();drawHealth();
 }
 const C=326.7;
 function tick(){
@@ -319,32 +375,37 @@ function tick(){
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));window.scrollTo(0,0)}));
 // sheet
 let sel=null;
-function openSheet(k){sel=k;$('shDate').textContent=longD(parse(k));const isD=st.drinks.includes(k);$('chYes').classList.toggle('cur',isD);$('chNo').classList.toggle('cur',!isD);$('scrim').classList.add('on');$('sheet').classList.add('on')}
+function markSheet(k){const isD=st.drinks.includes(k);$('chYes').classList.toggle('cur',isD);$('chNo').classList.toggle('cur',!isD)}
+function openSheet(k){sel=k;$('shDate').textContent=longD(parse(k));markSheet(k);const n=st.notes[k]||{};$('shTxt').value=n.t||'';drawLv($('shLv'),n.l||0);$('scrim').classList.add('on');$('sheet').classList.add('on')}
 function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');sel=null}
 function setDay(drink){if(!sel)return;const k=sel;if(!st.start||k<st.start)st.start=k;const i=st.drinks.indexOf(k);
- if(drink&&i<0)st.drinks.push(k);if(!drink&&i>=0)st.drinks.splice(i,1);save();closeSheet();drawSlow();tick();
+ if(drink&&i<0)st.drinks.push(k);if(!drink&&i>=0)st.drinks.splice(i,1);save();markSheet(k);drawSlow();tick();
  toast('Kaydedildi',shortD(parse(k))+(drink?' içilen gün olarak işaretlendi.':' alkolsüz gün olarak işaretlendi.'))}
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;openSheet(b.dataset.k)});
 $('chYes').addEventListener('click',()=>setDay(true));$('chNo').addEventListener('click',()=>setDay(false));
-$('shClose').addEventListener('click',closeSheet);$('scrim').addEventListener('click',closeSheet);
+$('shClose').addEventListener('click',closeSheet);
+bindLv($('shLv'));bindLv($('hmLv'));
+$('shSave').addEventListener('click',()=>{if(!sel)return;const k=sel;setNote(k,$('shTxt').value,$('shLv').dataset.v);closeSheet();drawSlow();toast('Not kaydedildi',shortD(parse(k)))});
+$('hmTxt').addEventListener('input',()=>{hmDirty=true});
+$('hmSave').addEventListener('click',()=>{const k=key(today());setNote(k,$('hmTxt').value,$('hmLv').dataset.v);hmDirty=false;$('hmTxt').blur();drawSlow();toast('Not kaydedildi',st.notes[k]?'Bugünün notu takvimde duruyor.':'Bugünün notu silindi.')});$('scrim').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
 $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
 // setup
 $('st').max=key(today());
-$('go').addEventListener('click',()=>{const v=$('st').value;if(!v||parse(v)>today())return;st={start:v,drinks:[v]};save();drawSlow();tick();toast('Sayaç başladı','Her alkolsüz gün burada birikecek.')});
+$('go').addEventListener('click',()=>{const v=$('st').value;if(!v||parse(v)>today())return;st={start:v,drinks:[v],notes:st.notes||{}};save();drawSlow();tick();toast('Sayaç başladı','Her alkolsüz gün burada birikecek.')});
 // reset
 $('reset').addEventListener('click',()=>{$('confirm').hidden=false});
 $('no').addEventListener('click',()=>{$('confirm').hidden=true});
-$('yes').addEventListener('click',()=>{st={start:null,drinks:[]};save();try{localStorage.removeItem('alkolsuz-gorulen')}catch(e){}$('confirm').hidden=true;drawSlow();tick();document.querySelector('.tab[data-p=home]').click()});
+$('yes').addEventListener('click',()=>{st={start:null,drinks:[],notes:{}};save();hmDirty=false;try{localStorage.removeItem('alkolsuz-gorulen');localStorage.removeItem('alkolsuz-rozet')}catch(e){}$('confirm').hidden=true;drawSlow();tick();document.querySelector('.tab[data-p=home]').click()});
 // backup
 const enc=o=>'ALKOLSUZ-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const dec=t=>{const m=String(t).trim().match(/ALKOLSUZ-([A-Za-z0-9+/=]+)/);if(!m)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.start!=='string'||!Array.isArray(o.drinks)||!o.drinks.every(x=>/^\d{4}-\d\d-\d\d$/.test(x)))return null;return{start:o.start,drinks:o.drinks}};
+const dec=t=>{const m=String(t).trim().match(/ALKOLSUZ-([A-Za-z0-9+/=]+)/);if(!m)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.start!=='string'||!Array.isArray(o.drinks)||!o.drinks.every(x=>/^\d{4}-\d\d-\d\d$/.test(x)))return null;const notes={};if(o.notes&&typeof o.notes==='object'&&!Array.isArray(o.notes))for(const[k,n]of Object.entries(o.notes)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&n&&typeof n==='object'){const t=String(n.t||'').slice(0,500),l=Math.max(0,Math.min(5,parseInt(n.l)||0));if(t||l)notes[k]={t,l}}}return{start:o.start,drinks:o.drinks,notes}};
 $('bkSave').addEventListener('click',async()=>{if(!st.start){$('bkMsg').textContent='Önce sayacı başlat.';return}const c=enc(st);let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}if(!ok){$('bkBox').hidden=false;$('bkTxt').value=c;$('bkTxt').focus();$('bkTxt').select()}
  const now=new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});try{localStorage.setItem('alkolsuz-yedek',now)}catch(e){}$('bkLast').textContent='Son yedek: '+now;
  $('bkMsg').textContent=ok?'Yedek kodu kopyalandı. Notlar’a yapıştırıp sakla.':'Kodu basılı tutup kopyala, Notlar’a yapıştır.'});
 $('bkOpen').addEventListener('click',()=>{$('bkBox').hidden=!$('bkBox').hidden});
-$('bkLoad').addEventListener('click',()=>{let o=null;try{o=dec($('bkTxt').value)}catch(e){}if(!o){$('bkMsg').textContent='Kod okunamadı. Tamamını yapıştırdığından emin ol.';return}st=o;save();drawSlow();tick();$('bkBox').hidden=true;$('bkMsg').textContent='Kayıtlar geri yüklendi: '+o.drinks.length+' içilen gün.'});
+$('bkLoad').addEventListener('click',()=>{let o=null;try{o=dec($('bkTxt').value)}catch(e){}if(!o){$('bkMsg').textContent='Kod okunamadı. Tamamını yapıştırdığından emin ol.';return}st=o;save();drawSlow();tick();$('bkBox').hidden=true;hmDirty=false;drawSlow();$('bkMsg').textContent='Kayıtlar geri yüklendi: '+o.drinks.length+' içilen gün, '+Object.keys(o.notes).length+' not.'});
 try{localStorage.setItem('alkolsuz-test','1');localStorage.removeItem('alkolsuz-test');const l=localStorage.getItem('alkolsuz-yedek');if(l)$('bkLast').textContent='Son yedek: '+l}catch(e){$('warn').style.display='block'}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 load();drawSlow();tick();setInterval(tick,1000);setInterval(drawHealth,60000);
