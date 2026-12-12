@@ -354,7 +354,7 @@ h2{letter-spacing:-.01em}
 </style></head><body>
 <div class="app">
 <div class="top"><h1>Alkolsüz günlerim</h1><span class="date" id="todayTxt"></span></div>
-<div class="warn" id="warn">Bu tarayıcı kayıtları tutamıyor. Ayarlar sekmesinden yedek al.</div>
+<div class="warn" id="warn">Bu tarayıcı kayıtları tutamıyor. Yedek sekmesinden yedek al.</div>
 
 <section class="page on" id="p-home">
  <div class="card" id="setup" hidden>
@@ -749,7 +749,7 @@ function drawBadges(z){
   try{localStorage.setItem('alkolsuz-onizleme-rozet',won.length)}catch(e){}}
 }
 const fmtDur=h=>h<24?Math.ceil(h)+' saat':h<168?Math.round(h/24)+' gün':h<720?Math.round(h/168)+' hafta':h<8760?Math.round(h/720)+' ay':Math.round(h/8760)+' yıl';
-function toast(t,b,u){$('toastT').textContent=t;$('toastB').textContent=b||'';toast.u=u||null;$('toastU').hidden=!u;$('toast').classList.toggle('hasu',!!u);$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),3800)}
+function toast(t,b,u){$('toastT').textContent=t;$('toastB').textContent=b||'';toast.u=u||null;$('toastU').hidden=!u;$('toast').classList.toggle('hasu',!!u);$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),u?6000:3800)}
 function drawCal(){
  const y=view.getFullYear(),m=view.getMonth();
  $('mon').textContent=view.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
