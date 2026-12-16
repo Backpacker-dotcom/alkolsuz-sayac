@@ -225,7 +225,7 @@ input[type=time].inp{-webkit-appearance:none;appearance:none}
 .dgrid div.h{background:none;aspect-ratio:auto}.dgrid div.b{background:none}
 .dgrid .c{background:light-dark(#d9f7ec,#16463a);color:light-dark(#0b6a4e,#a7f0d4)}.dgrid .x{background:var(--coral);color:#fff}.dgrid .f{opacity:.35}
 .ybars{grid-template-columns:repeat(12,minmax(0,1fr))}.ybars i.c{background:var(--mint)}.ybars em.x{color:var(--coral)}
-@media print{body{background:#fff;padding:0}.tabs,.top,.warn,.page:not(#p-trk),#p-trk>.card:not(#rpCard),#rpPdf,#rpMsg,.seg,.nav,.toast,.scrim,.sheet{display:none!important}#p-trk{display:block!important}.card{box-shadow:none;border:0}}
+@media print{body{background:#fff;padding:0}.tabs,.top,.tarih,.warn,.page:not(#p-trk),#p-trk>.card:not(#rpCard),#rpPdf,#rpMsg,.seg,.nav,.toast,.scrim,.sheet{display:none!important}#p-trk{display:block!important}.card{box-shadow:none;border:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* ===== Neon 3D tema (Turno havası) ===== */
 :root,:root[data-theme]{color-scheme:dark;--bg1:#1d1028;--bg2:#120a1a;--ink:#fff4fa;--mut:#c4a8c9;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--coral:#ff3b5c;--pink:#ff4fd8;--vio:#9d6bff;--mint:#2bf5a6;--sun:#ffc93d;--blue:#3ba8ff;--shadow:0 24px 48px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.09)}
@@ -381,10 +381,14 @@ h2{letter-spacing:-.01em}
 .wjoke.pop{animation:jpop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes jpop{0%{transform:scale(.6) rotate(-3deg);opacity:0}60%{transform:scale(1.05) rotate(1deg);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.wjoke.pop{animation:none}}
+/* ayarlar sağ üstte, stok alt satırda */
+.top{margin-bottom:2px}.tarih{margin:0 2px 12px;font-size:13px;color:var(--mut);font-weight:700;text-transform:capitalize}a.tab{text-decoration:none}
+.ust-ay{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.09);color:var(--ink);display:grid;place-items:center;cursor:pointer}.ust-ay svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}.ust-ay.on{border-color:var(--pink);color:#fff;box-shadow:0 0 14px rgba(255,79,216,.5)}.ust-ay:active{transform:scale(.92)}
 </style></head><body>
 <div class="app">
-<div class="top"><h1>Alkolsüz günlerim</h1><span class="date" id="todayTxt"></span></div>
-<div class="warn" id="warn">Bu tarayıcı kayıtları tutamıyor. Yedek sekmesinden yedek al.</div>
+<div class="top"><h1>Alkolsüz günlerim</h1><button class="ust-ay" data-p="set" aria-label="Ayarlar ve yedek"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+<p class="tarih" id="todayTxt"></p>
+<div class="warn" id="warn">Bu tarayıcı kayıtları tutamıyor. Sağ üstteki ayarlardan yedek al.</div>
 
 <section class="page on" id="p-home">
  <div class="card" id="setup" hidden>
@@ -519,7 +523,7 @@ h2{letter-spacing:-.01em}
  <button class="tab" data-p="not"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Notlar</button>
  <button class="tab" data-p="trk"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/><path d="M3 21h18"/></svg>Takip</button>
  <button class="tab" data-p="health"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Sağlık</button>
- <button class="tab" data-p="set"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Yedek</button>
+ <a class="tab" id="stokTab" href="stok/"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 11h18"/><rect x="5" y="4" width="5" height="7" rx="1"/><rect x="14" y="5" width="5" height="6" rx="1"/><rect x="6" y="14" width="6" height="6" rx="1"/><path d="M16 14v6"/></svg>Stok</a>
 </div></nav>
 
 <div class="scrim" id="scrim"></div>
@@ -899,7 +903,7 @@ function tick(){
  $('ring').style.strokeDashoffset=(C*(1-Math.min(1,Math.max(.02,pc)))).toFixed(1);
 }
 // tabs
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));window.scrollTo(0,0)}));
+document.querySelectorAll('.tab[data-p],.ust-ay').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.ust-ay').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));window.scrollTo(0,0)}));
 // sheet
 let sel=null;
 function markSheet(k){const isD=st.drinks.includes(k);$('chYes').classList.toggle('cur',isD);$('chNo').classList.toggle('cur',!isD)}
