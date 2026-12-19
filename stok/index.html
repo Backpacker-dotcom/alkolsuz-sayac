@@ -212,7 +212,9 @@ function partiListe(u,sadeceAcik){const m=new Map();for(const p of tum().filter(
 const tumPartiler=sadeceAcik=>urunler().flatMap(u=>partiListe(u.id,sadeceAcik));
 const sktYazi=x=>{const t=tekil(x.acik.length?x.acik:x.l);return t.length?t.map(g=>g.skt?tr(g.skt):'tarihsiz').join(', '):'tarihsiz'};
 async function yaz(is){if(!is.length)return;if(db.toplu)return db.toplu(is);for(const x of is)await db.doc(x.yol)[x.tip](x.veri)}
-function yeniSatir(urunId,no,skt,gelis,ek={}){const id=pid(urunId,no,skt);return{yol:'parti/'+id,tip:'set',id,veri:{urunId,yer:anahtar(skt),no,gelis,skt:skt||null,adet:1,durum:'acik',acan:BEN.ad||'',z:Date.now(),...ek}}}
+// İptal edilen bir kaydın kimliği yeniden kullanılmaz: aynı parti ve SKT tekrar girilirse kimliğe harf eklenir (20270122b).
+function bosAnahtar(urunId,no,skt){const k=anahtar(skt);for(const e of['','b','c','d','e','f','g','h']){const x=S.pt[urunId+'_'+no+'_'+k+e];if(!x||x.durum!=='iptal')return k+e}return k+'z'}
+function yeniSatir(urunId,no,skt,gelis,ek={}){const k=bosAnahtar(urunId,no,skt),id=urunId+'_'+no+'_'+k;return{yol:'parti/'+id,tip:'set',id,veri:{urunId,yer:k,no,gelis,skt:skt||null,adet:1,durum:'acik',acan:BEN.ad||'',z:Date.now(),...ek}}}
 const kapatYaz=(ps,t)=>{const kz=Date.now();return ps.map(p=>({yol:'parti/'+p.id,tip:'update',veri:{durum:'kapali',kapanis:t,kapatan:BEN.ad||'',kz}}))};
 const acYaz=ids=>ids.map(id=>({yol:'parti/'+id,tip:'update',veri:{durum:'acik',kapanis:null,kapatan:null,kz:null}}));
 const iptalYaz=ids=>{const kz=Date.now();return ids.map(id=>({yol:'parti/'+id,tip:'update',veri:{durum:'iptal',iptalEden:BEN.ad||'',kz}}))};
@@ -371,7 +373,7 @@ const A={kapat,
  noSec(d){const g=tarihCoz($('#gel').value);if(g)F.gelis=g.s;const kp=$('#kap');if(kp)F.kapat=kp.checked;F.no=+d.d;ozetEkrani()},
  partiKaydet(){const g=tarihCoz($('#gel').value),kp=$('#kap')?.checked;if(!g)return hata('Geliş tarihini yazın. Örneğin '+tr(bugun()).replace(/\./g,'')+'.');F.gelis=g.s;F.kapat=!!kp;
   const u=S.u[F.urunId],no=F.no,x=yeniSatir(u.id,no,F.skt,F.gelis),eski=kp&&no===sonNo(u.id)+1?aciklar(p=>p.urunId===u.id):[];
-  if(S.pt[x.id])return hata(S.pt[x.id].durum==='iptal'?`Parti ${no}'de bu SKT iptal edilmiş. Yetkili yeniden açabilir.`:`Parti ${no}'de bu SKT zaten var.`);
+  if(S.pt[x.id]||aciklar(p=>p.urunId===u.id&&p.no===no&&(p.skt||'')===(F.skt||'')).length)return hata(`Parti ${no}'de bu SKT zaten var.`);
   guvenli(async()=>{await yaz([...kapatYaz(eski,F.gelis),x]);const en=[...new Set(eski.map(p=>p.no))];
    tamam(`Parti ${no} kaydedildi`,`${E(u.ad)}<br>${F.skt?'SKT '+tr(F.skt):'Tarihsiz ürün'}${en.length?`<br>Parti ${en.join(', ')} için parti sonu yapıldı.`:''}`,{iptal:[x.id],ac:eski.map(p=>p.id)})})},
  geriAl(){const g=F.geriAl;if(!g)return;guvenli(async()=>{await yaz([...iptalYaz(g.iptal||[]),...acYaz(g.ac||[])]);F={urunId:F.urunId};tamam('Geri alındı','Kayıtlar eski hâline döndü.',null)})},
